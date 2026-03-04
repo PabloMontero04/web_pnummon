@@ -1,5 +1,9 @@
 <?php
 require "constante.php";
+// Impide que JavaScript acceda a la cookie (Protección contra XSS)
+//ini_set('session.cookie_httponly', 1);
+// Mejora la protección contra ataques CSRF
+//ini_set('session.cookie_samesite', 'Lax');
 session_start(); // iniciar sesión al principio
 $mensajeError = "";
 
@@ -68,7 +72,6 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
             } else {
                 $mensajeError = "Credenciales incorrectas.";
             }
-
         } catch (PDOException $ex) {
             $mensajeError = "Error en el servidor";
         }
@@ -78,79 +81,82 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
 
 <!DOCTYPE html>
 <html lang="es">
-<head>
-    <meta charset="UTF-8">
-    <title>Acceso</title>
-    <style>
-        body {
-            font-family: Arial, sans-serif;
-            background: #f0f2f5;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            height: 100vh;
-        }
-        .login-container {
-            background: #fff;
-            padding: 30px 40px;
-            border-radius: 10px;
-            box-shadow: 0 0 15px rgba(0,0,0,0.2);
-            width: 350px;
-        }
-        h2 {
-            text-align: center;
-            color: #333;
-        }
-        input[type="text"], input[type="password"] {
-            width: 100%;
-            padding: 10px;
-            margin: 8px 0 15px 0;
-            border: 1px solid #ccc;
-            border-radius: 5px;
-        }
-        input[type="submit"] {
-            width: 100%;
-            padding: 10px;
-            background: #007BFF;
-            border: none;
-            color: #fff;
-            font-weight: bold;
-            border-radius: 5px;
-            cursor: pointer;
-        }
-        input[type="submit"]:hover {
-            background: #0056b3;
-        }
-        .error-msg {
-            color: red;
-            font-weight: bold;
-            text-align: center;
-            margin-bottom: 15px;
-        }
-        label {
-            font-weight: bold;
-        }
+    <head>
+        <meta charset="UTF-8">
+        <title>Acceso</title>
+        <style>
+            body {
+                font-family: Arial, sans-serif;
+                background: #f0f2f5;
+                display: flex;
+                justify-content: center;
+                align-items: center;
+                height: 100vh;
+            }
+            .login-container {
+                background: #fff;
+                padding: 30px 40px;
+                border-radius: 10px;
+                box-shadow: 0 0 15px rgba(0,0,0,0.2);
+                width: 350px;
+            }
+            h2 {
+                text-align: center;
+                color: #333;
+            }
+            input[type="text"], input[type="password"] {
+                width: 100%;
+                padding: 10px;
+                margin: 8px 0 15px 0;
+                border: 1px solid #ccc;
+                border-radius: 5px;
+            }
+            input[type="submit"] {
+                width: 100%;
+                padding: 10px;
+                background: #007BFF;
+                border: none;
+                color: #fff;
+                font-weight: bold;
+                border-radius: 5px;
+                cursor: pointer;
+            }
+            input[type="submit"]:hover {
+                background: #0056b3;
+            }
+            .error-msg {
+                color: red;
+                font-weight: bold;
+                text-align: center;
+                margin-bottom: 15px;
+            }
+            label {
+                font-weight: bold;
+            }
+            .link-login { display: block; text-align: center; margin-top: 15px; font-size: 0.9em; color: #007BFF; text-decoration: none; }
     </style>
-</head>
-<body>
+        </style>
+    </head>
+    <body>
 
-<div class="login-container">
-    <h2>Login de Usuario</h2>
+        <div class="login-container">
+            <h2>Login de Usuario</h2>
 
-    <?php if (!empty($mensajeError)): ?>
-        <p class="error-msg"><?php echo htmlspecialchars($mensajeError); ?></p>
-    <?php endif; ?>
+<?php if (!empty($mensajeError)): ?>
+                <p class="error-msg"><?php echo htmlspecialchars($mensajeError); ?></p>
+            <?php endif; ?>
 
-    <form method="post" action="<?php echo htmlspecialchars($_SERVER["PHP_SELF"]); ?>">
-        <label>Usuario:</label>
-        <input type="text" name="username" value="<?php echo htmlspecialchars($username ?? ''); ?>">
+            <form method="post" action="<?php echo htmlspecialchars($_SERVER["PHP_SELF"]); ?>">
+                <label>Usuario:</label>
+                <input type="text" name="username" value="<?php echo htmlspecialchars($username ?? ''); ?>">
 
-        <label>Contraseña:</label>
-        <input type="password" name="password">
+                <label>Contraseña:</label>
+                <input type="password" name="password">
 
-        <input type="submit" value="Entrar">
-    </form>
-</div>
+                <input type="submit" value="Entrar">
+                <a href="registro.php" class="link-login">¿No tienes cuenta? Registrate aquí</a>
+            </form>
+        </div>
 
-</body>
+    </body>
 </html>

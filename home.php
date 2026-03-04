@@ -8,7 +8,7 @@ if (!isset($_SESSION['username'])) {
 }
 
 // Evitar que admins entren por error aquí si quieren
-if ($_SESSION['rol'] === 'admin') {
+if ($_SESSION['rol'] === 'ROLE_ADMIN') {
     header("Location: admin.php");
     exit;
 }

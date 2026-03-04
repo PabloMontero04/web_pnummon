@@ -1,7 +1,7 @@
 <?php
 session_start();
 
-if (!isset($_SESSION['username']) || $_SESSION['rol'] !== 'admin') {
+if (!isset($_SESSION['username']) || $_SESSION['rol'] !== 'ROLE_ADMIN') {
     header("Location: index.php?error=Debe iniciar sesión para continuar");
     exit;
 }
